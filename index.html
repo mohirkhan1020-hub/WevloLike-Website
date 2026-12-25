@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppForge — Website to App Builder (Free)</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div id="login" class="login"><div class="login-card glass">
+<div class="logo">◆ AppForge</div><h1>ওয়েবসাইট থেকে Android App বানাও</h1>
+<p>সবকিছু <b>FREE</b> • Firebase নেই • শুধু GitHub Token দিয়ে ঢোকো</p>
+<label>GitHub Personal Access Token</label>
+<input id="tokenInput" type="password" placeholder="ghp_... / github_pat_...">
+<small>Token শুধু তোমার browser-এ থাকে, কোনো server-এ যায় না। Repo + Workflow permission দাও।</small>
+<button class="btn primary big" onclick="login()">GitHub দিয়ে ঢোকো →</button>
+<button class="btn ghost big" onclick="loginGuest()">Token ছাড়া Demo দেখো</button>
+<p class="muted">Token: GitHub → Settings → Developer settings → Personal access tokens</p>
+</div></div>
+<div id="app" class="hidden">
+<header><button class="iconbtn" onclick="toggleSide()">☰</button>
+<div class="logo">◆ AppForge <span class="badge">FREE</span></div>
+<input id="globalSearch" placeholder="Search pages… (Ctrl+K)" oninput="searchPages(this.value)">
+<div class="spacer"></div><span id="userChip" class="chip">Guest</span>
+<button class="btn ghost" onclick="logout()">Logout</button></header>
+<div class="layout"><nav id="side">
+<a data-p="dashboard">🏠 Dashboard</a><a data-p="projects">📁 My Projects</a>
+<a data-p="editor">💻 Code Editor</a><a data-p="github">🐙 GitHub Editor</a>
+<a data-p="website">🌐 Website to App</a><a data-p="build">🔨 Build APK (Actions)</a>
+<a data-p="files">🗂 File Manager</a><a data-p="store">🛍 Store / Templates</a>
+<a data-p="wallet">👛 Wallet</a><a data-p="plans">⭐ Plans (Free)</a>
+<a data-p="push">🔔 Push Notifications</a><a data-p="converter">🔐 Secure Converter</a>
+<a data-p="icons">🎨 Icon Library</a><a data-p="docs">📚 Docs</a></nav>
+<main id="main"></main></div>
+<button id="aiFab" onclick="toggleAI()">🤖 AI</button>
+<div id="aiBox" class="glass hidden"><b>AppForge AI সহায়ক</b><div id="aiLog"></div>
+<div class="row"><input id="aiInput" placeholder="প্রশ্ন লেখো…"><button class="btn primary" onclick="askAI()">➤</button></div></div>
+<div id="toast"></div></div>
+<script src="js/github.js"></script><script src="js/app.js"></script>
+</body></html>
